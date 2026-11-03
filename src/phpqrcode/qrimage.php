@@ -51,7 +51,7 @@
                 }
             }
 
-            if (version_compare(PHP_VERSION, '8.0.0', '<')) {
+            if (\PHP_VERSION_ID < 80000) {
                 ImageDestroy($image);
             }
 
@@ -77,7 +77,7 @@
                 ImageJpeg($image, $filename, $q);
             }
 
-            if (version_compare(PHP_VERSION, '8.0.0', '<')) {
+            if (\PHP_VERSION_ID < 80000) {
                 ImageDestroy($image);
             }
 
@@ -122,7 +122,7 @@
 
             $target_image =ImageCreate($imgW * $pixelPerPoint, $imgH * $pixelPerPoint);
             ImageCopyResized($target_image, $base_image, 0, 0, 0, 0, $imgW * $pixelPerPoint, $imgH * $pixelPerPoint, $imgW, $imgH);
-            if (version_compare(PHP_VERSION, '8.0.0', '<')) {
+            if (\PHP_VERSION_ID < 80000) {
                 ImageDestroy($base_image);
             }
 
